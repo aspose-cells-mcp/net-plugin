@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Final
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
-from adcs_words_net.hugo_parser import HugoNormalizedPage
+from adcs_cells_net.hugo_parser import HugoNormalizedPage
 
 NORMALIZED_DOCUMENT_SCHEMA: Final[str] = "adcs.normalized_document.v1"
 ALLOWED_CHUNK_TYPES: Final[frozenset[str]] = frozenset(
@@ -409,7 +409,7 @@ def _resolve_symbol_kind(*, page: HugoNormalizedPage, doc_type: str) -> str | No
 
     # A constructor declaration has no return type. Read source declarations,
     # not example calls or URL spelling; explicit contract metadata wins above.
-    from adcs_words_net.symbols import source_declarations
+    from adcs_cells_net.symbols import source_declarations
 
     if any(re.match(r"^(?:(?:public|protected|internal|private|static|extern)\s+)+"
                     r"[A-Za-z_]\w*\s*\(", code)
@@ -435,6 +435,20 @@ def _resolve_symbol_kind(*, page: HugoNormalizedPage, doc_type: str) -> str | No
         mapped = _SYMBOL_KIND_ALIASES.get(title_tokens[-1])
         if mapped is not None:
             return mapped
+
+    # Cells overload headings (e.g. Save(string, SaveFormat)) often omit
+    # a kind suffix. Infer from declarations only, never from example code.
+    for declaration in source_declarations(page):
+        if re.search(r"\bdelegate\b", declaration):
+            return "delegate"
+        if re.search(r"\bevent\b", declaration):
+            return "event"
+        if re.search(r"\b(?:class|struct|interface|enum)\s+", declaration):
+            return re.search(r"\b(class|struct|interface|enum)\s+", declaration).group(1)
+        if re.search(r"\{\s*(?:(?:public|private|protected|internal)\s+)?(?:get|set|init)\b", declaration):
+            return "property"
+        if re.search(r"\b\w+(?:<[^>]+>)?\s*\(", declaration):
+            return "method"
 
     # 4. namespace doc_type
     if doc_type == "api_reference_namespace":
@@ -531,7 +545,7 @@ def _resolve_symbol_fqn(
 
     # Reuse declaration recognition after module initialization (symbols and
     # chunking depend on this normalized model). Never infer names from examples.
-    from adcs_words_net.symbols import declaration_identifiers
+    from adcs_cells_net.symbols import declaration_identifiers
 
     names = {name for name in declaration_identifiers(page)
              if name.casefold() == parts[-1].casefold()}
@@ -560,7 +574,7 @@ def _canonical_declaring_type(
     """Resolve the declaring page through the same canonical extraction policy."""
     if not repo_root:
         return None
-    from adcs_words_net.hugo_parser import HugoMarkdownParser
+    from adcs_cells_net.hugo_parser import HugoMarkdownParser
 
     root = Path(repo_root).resolve(strict=True)
     relative = Path(relative_repo_path).parent.parent / "_index.md"

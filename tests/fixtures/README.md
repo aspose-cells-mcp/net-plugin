@@ -1,13 +1,11 @@
-# Real-source regression fixtures
+# Parser regression fixtures
 
-`document-real.md` and `node-document-real.md` are excerpts from the local
-Aspose.Words-API-References checkout under `english/net/aspose.words/document`
-and `english/net/aspose.words/node/document`. The Document fixture omits the
-large member tables, retaining front matter, declaration and Examples sections.
-The Node.Document fixture retains the source page. These exercise identity
-collisions and example boundaries independently of downloaded source checkouts.
+The document, node-document, save, lines, docs, and apiref fixtures are synthetic parser regressions adapted from the Words plugin. Their renamed namespaces and APIs are not claims about the Cells SDK. They preserve coverage of identity collisions, overloads, constructors, and example boundaries.
 
-`save-real.md` and `lines-real.md` retain the local source pages for
-`aspose.words/document/save` and `aspose.words.properties/builtindocumentproperties/lines`.
-They cover multiple declarations per page and example statements that must not
-be mistaken for property signatures.
+The unmodified Cells source fixtures are:
+
+- `workbook-real.md`: https://github.com/aspose-cells-mcp/reference/blob/main/english/net/aspose.cells/workbook/_index.md
+- `workbook-save-real.md`: https://github.com/aspose-cells-mcp/reference/blob/main/english/net/aspose.cells/workbook/save/_index.md
+- `cells-docs-real.md`: https://github.com/aspose-cells-mcp/docs/blob/master/english/net/_index.md
+
+Retrieved 2026-12-10. Upstream content retains its original terms and attribution.

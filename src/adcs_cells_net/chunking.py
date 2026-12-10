@@ -6,8 +6,8 @@ import hashlib
 import re
 from dataclasses import dataclass, replace
 
-from adcs_words_net.hugo_parser import HugoCodeBlock, HugoNormalizedPage
-from adcs_words_net.normalized_document import (
+from adcs_cells_net.hugo_parser import HugoCodeBlock, HugoNormalizedPage
+from adcs_cells_net.normalized_document import (
     ALLOWED_CHUNK_TYPES,
     NormalizedChunk,
     NormalizedCitation,

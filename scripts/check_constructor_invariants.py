@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from adcs_words_net.worker import handle
+from adcs_cells_net.worker import handle
 
 
 def audit(symbols):
@@ -55,13 +55,13 @@ def main():
     for source in sorted((root / 'english/net').rglob('*.md')):
         relative = source.relative_to(root).as_posix()
         result = handle(dict(
-            contract='adcs.extraction.v1', plugin_id='aspose.words.net',
-            operation='extract', source_kind='apiref', repo_id='aspose.words.net.apiref',
-            product_id='aspose.words', language='net', product_family='aspose.words',
+            contract='adcs.extraction.v1', plugin_id='aspose.cells.net',
+            operation='extract', source_kind='apiref', repo_id='aspose.cells.net.apiref',
+            product_id='aspose.cells', language='net', product_family='aspose.cells',
             source_path=str(source), relative_repo_path=relative, repo_root=str(root),
             source_prefix='english/net', raw_markdown=source.read_text(encoding='utf-8-sig'),
             source_revision='constructor-invariant-audit',
-            canonical_base_url='https://reference.aspose.com/words/net',
+            canonical_base_url='https://reference.aspose.com/cells/net',
             layout_detection={'layout_type': 'doc_locale/programming_language/namespace'},
         ))
         symbols.extend(result['symbols'])

@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from adcs_words_net import docs_extractor, gist_examples, worker
+from adcs_cells_net import docs_extractor, gist_examples, worker
 
 GIST_ID = "0b968ac8900f80c11e109dffb105f3da"
 FILENAME = "Examples-CSharp-Loading-and-Saving-Doc2Pdf-Doc2Pdf.cs"
@@ -24,8 +24,8 @@ class GistExamplesTest(unittest.TestCase):
         manifest = json.loads((plugin / "plugin.json").read_text())
         source = manifest["sources"]["apiref"]
         for fixture, tail in (
-            ("save", "aspose.words/document/save"),
-            ("lines", "aspose.words.properties/builtindocumentproperties/lines"),
+            ("save", "aspose.cells/document/save"),
+            ("lines", "aspose.cells.properties/builtindocumentproperties/lines"),
         ):
             relative = "english/net/" + tail + "/_index.md"
             result = worker.handle({
@@ -43,7 +43,7 @@ class GistExamplesTest(unittest.TestCase):
                 self.assertGreater(len(symbols), 1)
                 self.assertEqual(len({s["signature"] for s in symbols}), len(symbols))
                 self.assertTrue(all(
-                    s["member_fqn"] == "Aspose.Words.Document.Save" for s in symbols
+                    s["member_fqn"] == "Aspose.Cells.Document.Save" for s in symbols
                 ))
                 self.assertTrue(all(s["signature"].startswith("public ") for s in symbols))
                 self.assertTrue(any("SaveFormat saveFormat" in s["signature"] for s in symbols))
@@ -73,8 +73,8 @@ class GistExamplesTest(unittest.TestCase):
             t, cache_path=self.cache
         )):
             page = docs_extractor.extract({
-                "repo_id": "aspose.words.net.docs", "source_path": "sources/docs/net/pdf.md",
-                "source_kind": "docs", "product_id": "aspose.words", "product_family": "aspose",
+                "repo_id": "aspose.cells.net.docs", "source_path": "sources/docs/net/pdf.md",
+                "source_kind": "docs", "product_id": "aspose.cells", "product_family": "aspose",
                 "relative_repo_path": "net/pdf.md",
                 "layout_detection": {"layout_type": "programming_language/content"},
                 "raw_markdown": text,
@@ -89,13 +89,13 @@ class GistExamplesTest(unittest.TestCase):
             t, cache_path=self.cache
         )):
             result = worker.handle({
-                "contract": "adcs.extraction.v1", "plugin_id": "aspose.words.net",
-                "product_id": "aspose.words", "language": "net", "operation": "extract",
-                "source_kind": "docs", "repo_id": "aspose.words.net.docs",
+                "contract": "adcs.extraction.v1", "plugin_id": "aspose.cells.net",
+                "product_id": "aspose.cells", "language": "net", "operation": "extract",
+                "source_kind": "docs", "repo_id": "aspose.cells.net.docs",
                 "product_family": "aspose", "source_path": "sources/docs/net/pdf.md",
                 "relative_repo_path": "net/pdf.md", "source_prefix": "net",
                 "layout_detection": {"layout_type": "programming_language/content"},
-                "source_revision": "fixture", "canonical_base_url": "https://docs.aspose.com/words/net",
+                "source_revision": "fixture", "canonical_base_url": "https://docs.aspose.com/cells/net",
                 "raw_markdown": "# Convert to PDF\n" + SHORTCODE,
             })
         snippets = [s for c in result["chunk_records"] for s in c["executable_snippets"]]
@@ -103,7 +103,7 @@ class GistExamplesTest(unittest.TestCase):
         self.assertEqual(snippets[0]["code"], CODE)
         self.assertEqual(snippets[0]["language"], "csharp")
         self.assertEqual(
-            snippets[0]["parent_canonical_url"], "https://docs.aspose.com/words/net/pdf/"
+            snippets[0]["parent_canonical_url"], "https://docs.aspose.com/cells/net/pdf/"
         )
 
     def test_missing_and_corrupt_cache_fail_explicitly(self):

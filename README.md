@@ -1,80 +1,71 @@
-# Aspose.Words for .NET extraction plugin
+# Aspose.Cells for .NET Extraction Plugin
 
-Standalone repository for `aspose.words.net`. This package owns documentation
-and API extraction, normalization, semantic chunking, structured symbols, and
-its declarative retrieval profile. It has no runtime dependency on the ADCS
-engine or another plugin. Python 3.12+ is required; runtime dependencies are
-currently standard-library only.
+Prepare Aspose.Cells for .NET documentation and API references for retrieval through the Aspose context engine and MCP server.
 
-## Local verification
+This Python package discovers Markdown sources, extracts documentation and C# examples, produces semantic chunks and structured API symbols, and supplies a declarative retrieval profile. Its runtime uses only the Python standard library; it does not import the context engine or other plugins.
 
-From this repository root:
+## Project family
+
+Publication organization: [aspose-cells-mcp](https://github.com/aspose-cells-mcp).
+
+| Project | Role | Public repository |
+| --- | --- | --- |
+| net-plugin | Extraction and retrieval configuration (this repository) | [aspose-cells-mcp/net-plugin](https://github.com/aspose-cells-mcp/net-plugin) |
+| aspose-context-engine-core | Ingestion, indexing, storage, and retrieval integration | [aspose-core-mcp/context-engine](https://github.com/aspose-core-mcp/context-engine) |
+| Aspose.Cells for .NET MCP server | Exposes retrieval and API tools to clients | **TODO: CELLS_NET_MCP_PUBLIC_REPOSITORY_URL** |
+| net-copilot-client-agent | GitHub Copilot client configuration and custom agent | **TODO: COPILOT_CLIENT_PUBLIC_REPOSITORY_URL** |
+
+The plugin is a one-request extraction worker, not an HTTP service or an MCP client. Engine integration and serving are configured separately.
+
+## Quick start
+
+Requirements: Python 3.12 or newer. Git is needed when preparing external source repositories and Gist examples.
+
+From the repository root:
 
 ```sh
 python3.12 -m venv .venv
 PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -I worker.py < examples/extract-request.json
 ```
 
-The source-checkout worker is `python -I worker.py`. It accepts one JSON request
-on stdin and writes one JSON response on stdout using `adcs.extraction.v1`.
-The worker requires a request; it is not a long-running server.
+The example uses inline Markdown and needs no source download, engine, network connection, or credentials. It prints one JSON response with a normalized document, chunks, and API symbols. See the [worker contract](docs/worker-contract.md).
 
-The package also exposes `adcs-words-net-extract` and can be installed with
-`python -m pip install .`. For now, use the source-checkout deployment for engine
-integration so the manifest, retrieval profile, and prepared Gist cache remain
-beside the worker. Those assets are not supplied by the Python wheel.
+## Prepare real sources and integrate
 
-## Source checkout layout
+1. Follow [source preparation](docs/source-preparation.md) to clone the sources declared in `plugin.json` and prepare referenced Gist examples.
+2. Follow [engine integration](docs/engine-integration.md) to register the manifest with your context engine deployment.
+3. Validate extraction before publishing indexed data through the engine.
+4. Deploy the MCP server separately and connect your preferred client.
 
-`plugin.json` is authoritative for source URLs, branches, prefixes and layouts.
-The initial standalone layout is:
+See the [engine integration guide](https://github.com/aspose-core-mcp/context-engine/blob/main/docs/engine-only.md) for engine setup and ingestion commands. Standalone tests and the example above work without it.
 
-```text
-sources/
-  documentation-current/  # docs: master branch, en/net prefix
-  api-reference/          # API: main branch, english/net prefix
-  gist-examples.json      # generated, pinned example content
-```
+## Repository layout
 
-Clone source repositories separately; they are not included in this repository.
-Manifest source paths are relative to the engine ingestion workspace, not to the
-manifest. When using these default paths, select this repository root as the
-engine CLI's `--workspace`. Record source revisions and keep source checkouts
-clean before submitting queued ingestion jobs.
+| Path | Purpose |
+| --- | --- |
+| `plugin.json` | Plugin identity, source locations, worker command, and retrieval-profile path |
+| `worker.py` | Isolated source-checkout launcher |
+| `src/adcs_cells_net/` | Extraction, normalization, chunking, symbol, and Gist-cache implementation |
+| `retrieval-profile.json` | Product-specific retrieval preferences and namespace exclusions |
+| `examples/` | Self-contained extraction request |
+| `tests/` | Unit and fixture-based regression tests |
+| `scripts/check_constructor_invariants.py` | Full API-source constructor identity audit |
+| `docs/` | Setup, integration, worker contract, and extraction behavior |
 
-To prepare documentation Gist examples after cloning sources:
+## Package installation
 
 ```sh
-PYTHONPATH=src .venv/bin/python -m adcs_words_net.gist_examples \
-  --source-root sources/documentation-current/en/net \
-  --cache sources/gist-examples.json
+.venv/bin/python -m pip install .
+.venv/bin/adcs-cells-net-extract < examples/extract-request.json
 ```
 
-## Register with the engine later
+When using the virtual environment, invoke the installed entry point as `.venv/bin/adcs-cells-net-extract`. The distribution is named `adcs-cells-net-extractor`; the import namespace is `adcs_cells_net` and the plugin identity is `aspose.cells.net`. These stable integration names are independent of the public repository name.
 
-The engine remains unmodified and its catalog remains empty. When ready, add the
-absolute path to this repository's `plugin.json` to the engine catalog's
-`plugins` array. Run the engine CLI from its own environment, passing:
+Use a source checkout for engine integration. The wheel does not bundle `plugin.json`, `retrieval-profile.json`, source corpora, or the prepared Gist cache. Building a wheel also requires the setuptools build dependency declared in `pyproject.toml`.
 
-```text
-aspose.words.net --catalog /path/to/engine/config/product-platform-plugins.json
---workspace /path/to/aspose-plugin-words-net
---python /path/to/aspose-plugin-words-net/.venv/bin/python
-```
+## Development and license
 
-The default validation mode can write engine operation/review metadata in the
-workspace. Publication requires a separate explicit `--publish` invocation and
-configured runtime stores. Registering a plugin neither clones its sources nor
-publishes its data. Configure retrieval-profile serving in the engine separately.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for checks and change guidance. GitHub Actions runs the regression suite on Python 3.12 and 3.13.
 
-## Ownership and provenance
-
-The initial import preserves the current Words plugin implementation and local
-fixes from `aspose-product-platform-words-net-grounding`, based on engine commit
-`acde23c`. It excludes `bk/`, archives, source corpora, caches and environments.
-This repository starts its own Git history; the original checkout is untouched.
-No remote is configured and no plugin registration is performed during separation.
-
-Keep the MIT attribution in LICENSE. See [extraction notes](docs/extraction-notes.md)
-for detailed behavior and regression background. Those notes preserve historical
-setup examples; use this README and the manifest for current paths.
+Licensed under [MIT](LICENSE), preserving Aspose Pty Ltd attribution. The parser/converter implementation originated from the MIT-licensed ADCS pilot and is maintained independently here. Downloaded documentation and examples retain their own upstream terms and attribution.

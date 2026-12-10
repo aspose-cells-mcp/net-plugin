@@ -7,8 +7,8 @@ import re
 from dataclasses import dataclass, field, replace
 from typing import Any
 
-from adcs_words_net.chunking import StageDChunkRecord
-from adcs_words_net.hugo_parser import HugoNormalizedPage
+from adcs_cells_net.chunking import StageDChunkRecord
+from adcs_cells_net.hugo_parser import HugoNormalizedPage
 
 
 @dataclass(frozen=True, slots=True)

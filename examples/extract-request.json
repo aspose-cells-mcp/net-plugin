@@ -1,0 +1,19 @@
+{
+  "contract": "adcs.extraction.v1",
+  "plugin_id": "aspose.cells.net",
+  "product_id": "aspose.cells",
+  "language": "net",
+  "operation": "extract",
+  "source_kind": "apiref",
+  "repo_id": "aspose.cells.net.apiref",
+  "product_family": "aspose",
+  "source_path": "english/net/aspose.cells/workbook/_index.md",
+  "relative_repo_path": "english/net/aspose.cells/workbook/_index.md",
+  "source_prefix": "english/net",
+  "layout_detection": {
+    "layout_type": "doc_locale/programming_language/namespace"
+  },
+  "source_revision": "inline-example",
+  "canonical_base_url": "https://reference.aspose.com/cells/net",
+  "raw_markdown": "---\ntitle: Workbook\nurl: /net/aspose.cells/workbook/\n---\n## Workbook class\nRepresents an Excel workbook.\n```csharp\npublic class Workbook : IDisposable\n```\n### Examples\n```csharp\nvar workbook = new Workbook();\nworkbook.Worksheets[0].Cells[\"A1\"].PutValue(\"Hello\");\nworkbook.Save(\"output.xlsx\");\n```\n"
+}

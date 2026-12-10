@@ -17,3 +17,9 @@ reports/
 .env
 .env.*
 .DS_Store
+
+# Local editor settings and credentials
+.vscode/
+.idea/
+*.pem
+*.key

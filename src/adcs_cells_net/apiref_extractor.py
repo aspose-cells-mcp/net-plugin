@@ -1,6 +1,6 @@
-"""Words/.NET API reference extraction; separate from docs theme policy."""
+"""Cells/.NET API reference extraction; separate from docs theme policy."""
 
-from adcs_words_net.hugo_parser import HugoMarkdownParser
+from adcs_cells_net.hugo_parser import HugoMarkdownParser
 
 
 def extract(request):

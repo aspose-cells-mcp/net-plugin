@@ -14,12 +14,12 @@ class ExtractionContractTest(unittest.TestCase):
     def test_real_document_and_node_document_are_distinct_with_clean_examples(self):
         source = MANIFEST["sources"]["apiref"]
         cases = (
-            ("document", "document", "Aspose.Words.Document", "public class Document"),
-            ("node-document", "node/document", "Aspose.Words.Node.Document", "public virtual"),
+            ("document", "document", "Aspose.Cells.Document", "public class Document"),
+            ("node-document", "node/document", "Aspose.Cells.Node.Document", "public virtual"),
         )
         for fixture, tail, expected_fqn, signature in cases:
             with self.subTest(fixture=fixture):
-                relative = "english/net/aspose.words/" + tail + "/_index.md"
+                relative = "english/net/aspose.cells/" + tail + "/_index.md"
                 request = {
                     "contract": MANIFEST["contract"], "plugin_id": MANIFEST["plugin_id"],
                     "product_id": MANIFEST["product_id"], "language": "net",
@@ -57,7 +57,7 @@ class ExtractionContractTest(unittest.TestCase):
         for kind in ("docs", "apiref"):
             source = MANIFEST["sources"][kind]
             base = source["canonical_base_url"]
-            origin = base.removesuffix("/words/net")
+            origin = base.removesuffix("/cells/net")
             cases = [
                 ("_index.md", None, base + "/"),
                 ("_index.md", "/net/", base + "/"),
@@ -72,7 +72,7 @@ class ExtractionContractTest(unittest.TestCase):
                 ("guide/_index.md", None, base + "/guide/"),
                 ("guide/details.md", None, base + "/guide/details/"),
                 ("guide/details.md", "", base + "/guide/details/"),
-                ("guide/_index.md", "/words/net/guide/", base + "/guide/"),
+                ("guide/_index.md", "/cells/net/guide/", base + "/guide/"),
                 ("guide/_index.md", "guide/?view=net#example", base + "/guide/?view=net#example"),
                 ("guide/_index.md", "/custom/", origin + "/custom/"),
                 ("guide/_index.md", "https://example.com/explicit/", "https://example.com/explicit/"),

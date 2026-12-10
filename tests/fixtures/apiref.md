@@ -1,8 +1,8 @@
 ---
 title: Sample Class
-symbol_fqn: Aspose.Words.Sample
+symbol_fqn: Aspose.Cells.Sample
 symbol_kind: class
-url: /words/net/sample/
+url: /cells/net/sample/
 ---
 # Sample class
 ```csharp

@@ -1,9 +1,9 @@
-"""Words/.NET documentation theme policy; owned by this plugin."""
+"""Cells/.NET documentation theme policy; owned by this plugin."""
 
 import re
 
-from adcs_words_net.gist_examples import expand
-from adcs_words_net.hugo_parser import HugoMarkdownParser
+from adcs_cells_net.gist_examples import expand
+from adcs_cells_net.hugo_parser import HugoMarkdownParser
 
 
 def extract(request):

@@ -2,17 +2,17 @@
 title: Document Class
 linktitle: Document
 articleTitle: Document
-second_title: Aspose.Words for .NET
-description: Discover the Aspose.Words.Document class for seamless Word document manipulation. Enhance your projects with powerful features and easy integration.
+second_title: Aspose.Cells for .NET
+description: Discover the Aspose.Cells.Document class for seamless Word document manipulation. Enhance your projects with powerful features and easy integration.
 type: docs
 weight: 660
-url: /net/aspose.words/document/
+url: /net/aspose.cells/document/
 ---
 ## Document class
 
 Represents a Word document.
 
-To learn more, visit the [Working with Document](https://docs.aspose.com/words/net/working-with-document/) documentation article.
+To learn more, visit the [Working with Document](https://docs.aspose.com/cells/net/working-with-document/) documentation article.
 
 ```csharp
 public class Document : DocumentBase
@@ -67,5 +67,5 @@ private static Document CreateSourceDocExecuteDataTable()
 ### See Also
 
 * class [DocumentBase](../documentbase/)
-* namespace [Aspose.Words](../../aspose.words/)
-* assembly [Aspose.Words](../../)
+* namespace [Aspose.Cells](../../aspose.cells/)
+* assembly [Aspose.Cells](../../)

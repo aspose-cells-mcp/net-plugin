@@ -1,6 +1,6 @@
 ---
 title: Words guide
-url: /words/net/guide/
+url: /cells/net/guide/
 ---
 # Guide
 {{< highlight csharp >}}

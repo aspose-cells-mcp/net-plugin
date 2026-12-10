@@ -2,11 +2,11 @@
 title: Node.Document
 linktitle: Document
 articleTitle: Document
-second_title: Aspose.Words for .NET
+second_title: Aspose.Cells for .NET
 description: Discover the Node Document property, effortlessly access the document linked to your node for seamless data management and enhanced productivity.
 type: docs
 weight: 20
-url: /net/aspose.words/node/document/
+url: /net/aspose.cells/node/document/
 ---
 ## Node.Document property
 
@@ -53,5 +53,5 @@ Assert.That(doc.GetText().Trim(), Is.EqualTo("Hello world!"));
 
 * class [DocumentBase](../../documentbase/)
 * class [Node](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)

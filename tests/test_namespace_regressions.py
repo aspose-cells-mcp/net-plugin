@@ -13,8 +13,8 @@ MANIFEST = json.loads((PLUGIN / "plugin.json").read_text())
 
 class NamespaceRegressionTests(unittest.TestCase):
     def extract(self, root, header, *, explicit=None):
-        relative = "english/net/aspose.words.ai/aimodel/_index.md"
-        index = root / "english/net/aspose.words.ai/_index.md"
+        relative = "english/net/aspose.cells.ai/aimodel/_index.md"
+        index = root / "english/net/aspose.cells.ai/_index.md"
         index.parent.mkdir(parents=True, exist_ok=True)
         if header is not None:
             index.write_text(header, encoding="utf-8")
@@ -57,47 +57,47 @@ class NamespaceRegressionTests(unittest.TestCase):
         self.assertEqual(output["symbols"][0]["parent_fqn"], expected.rsplit(".", 1)[0])
         self.assertEqual(
             output["symbols"][0]["canonical_url"],
-            "https://reference.aspose.com/words/net/aspose.words.ai/aimodel/",
+            "https://reference.aspose.com/cells/net/aspose.cells.ai/aimodel/",
         )
 
     def test_supported_frontmatter_spellings_and_bom(self):
         headers = [
-            "---\ntitle: Aspose.Words.AI\n---\n",
-            '\ufeff---\ntitle: "Aspose.Words.AI"\n---\n',
-            "---\narticleTitle: 'Aspose.Words.AI'\n---\n",
-            "---\ntitle: Namespace overview\nlinktitle: Aspose.Words.AI\n---\n",
-            '+++\ntitle = "Aspose.Words.AI"\n+++\n',
+            "---\ntitle: Aspose.Cells.AI\n---\n",
+            '\ufeff---\ntitle: "Aspose.Cells.AI"\n---\n',
+            "---\narticleTitle: 'Aspose.Cells.AI'\n---\n",
+            "---\ntitle: Namespace overview\nlinktitle: Aspose.Cells.AI\n---\n",
+            '+++\ntitle = "Aspose.Cells.AI"\n+++\n',
         ]
         for header in headers:
             with self.subTest(header=header), tempfile.TemporaryDirectory() as temp:
-                self.assert_identity(self.extract(Path(temp), header), "Aspose.Words.AI.AiModel")
+                self.assert_identity(self.extract(Path(temp), header), "Aspose.Cells.AI.AiModel")
 
     def test_absent_mismatched_or_prose_only_metadata_keeps_fallback(self):
         for header in [
             None,
-            "---\ntitle: Aspose.Words.Other\n---\n",
-            "# Aspose.Words.AI\n",
-            "---\ntitle: Overview\n---\nAspose.Words.AI\n",
-            "---\ntitle: Aspose.Words.AI\n",
+            "---\ntitle: Aspose.Cells.Other\n---\n",
+            "# Aspose.Cells.AI\n",
+            "---\ntitle: Overview\n---\nAspose.Cells.AI\n",
+            "---\ntitle: Aspose.Cells.AI\n",
         ]:
             with self.subTest(header=header), tempfile.TemporaryDirectory() as temp:
-                self.assert_identity(self.extract(Path(temp), header), "Aspose.Words.Ai.AiModel")
+                self.assert_identity(self.extract(Path(temp), header), "Aspose.Cells.Ai.AiModel")
 
     def test_explicit_fqn_remains_authoritative(self):
         with tempfile.TemporaryDirectory() as temp:
             output = self.extract(
                 Path(temp),
-                "---\ntitle: Aspose.Words.AI\n---\n",
-                explicit="Aspose.Words.Custom.AiModel",
+                "---\ntitle: Aspose.Cells.AI\n---\n",
+                explicit="Aspose.Cells.Custom.AiModel",
             )
-            self.assert_identity(output, "Aspose.Words.Custom.AiModel")
+            self.assert_identity(output, "Aspose.Cells.Custom.AiModel")
 
     def test_namespace_index_symlink_cannot_escape_source_root(self):
         with tempfile.TemporaryDirectory() as temp, tempfile.TemporaryDirectory() as outside:
             root = Path(temp)
-            index = root / "english/net/aspose.words.ai/_index.md"
+            index = root / "english/net/aspose.cells.ai/_index.md"
             index.parent.mkdir(parents=True)
             target = Path(outside) / "_index.md"
-            target.write_text("---\ntitle: Aspose.Words.AI\n---\n")
+            target.write_text("---\ntitle: Aspose.Cells.AI\n---\n")
             index.symlink_to(target)
-            self.assert_identity(self.extract(root, None), "Aspose.Words.Ai.AiModel")
+            self.assert_identity(self.extract(root, None), "Aspose.Cells.Ai.AiModel")

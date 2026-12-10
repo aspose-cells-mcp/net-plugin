@@ -34,7 +34,7 @@ title: Types of Mail Merge Operations
 url: /net/types-of-mail-merge-operations/
 ---
 ## Simple Mail Merge Operation {#simple-mail-merge-operation}
-Aspose.Words allows you to execute a <strong>simple mail merge</strong>.
+Aspose.Cells allows you to execute a <strong>simple mail merge</strong>.
 <img src="execute-simple-mail-merge-1.png" alt="template" style="width:300px"/>
 {{% alert color="primary" %}}
 Use the Execute method.
@@ -51,16 +51,16 @@ doc.MailMerge.Execute(names, values);
         for chunk in output['chunk_records']:
             self.assertEqual(chunk['section_anchor'], '#simple-mail-merge-operation')
             self.assertEqual(chunk['canonical_url'],
-                             'https://docs.aspose.com/words/net/types-of-mail-merge-operations/')
+                             'https://docs.aspose.com/cells/net/types-of-mail-merge-operations/')
 
     def test_document_generated_escapes_and_csharp_literals(self):
         raw = (PLUGIN / 'tests/fixtures/document-real.md').read_text()
         raw = raw.replace('Represents a Word document.', r'Represents a document \(Word\)\.')
         raw = raw.replace('OneRow.docx', r'OneRow\.docx').replace('<summary>', r'\<summary>')
         raw = raw.replace('return doc;', 'var pattern = @"\\d+\\.\\w+";\n    return doc;')
-        output = extract('apiref', raw, 'aspose.words/document')
+        output = extract('apiref', raw, 'aspose.cells/document')
         symbol = output['symbols'][0]
-        self.assertEqual(symbol['member_fqn'], 'Aspose.Words.Document')
+        self.assertEqual(symbol['member_fqn'], 'Aspose.Cells.Document')
         self.assertIn('(Word).', symbol['summary'])
         examples = '\n'.join(symbol['payload']['examples'])
         self.assertIn('OneRow.docx', examples)
@@ -69,7 +69,7 @@ doc.MailMerge.Execute(names, values);
         self.assertNotIn(r'\<summary>', examples)
         self.assertNotIn(r'OneRow\.', examples)
         self.assertEqual(symbol['canonical_url'],
-                         'https://reference.aspose.com/words/net/aspose.words/document/')
+                         'https://reference.aspose.com/cells/net/aspose.cells/document/')
         self.assertTrue(symbol['signature'].startswith('public class Document'))
 
 
@@ -111,15 +111,15 @@ public void SetTextFormat(int value)
 public void SETTEXTFORMAT() {}
 ```
 '''
-        output = extract('apiref', raw, 'aspose.words/documentbuilder/settextformat')
-        expected = 'Aspose.Words.DocumentBuilder.SetTextFormat'
+        output = extract('apiref', raw, 'aspose.cells/documentbuilder/settextformat')
+        expected = 'Aspose.Cells.DocumentBuilder.SetTextFormat'
         self.assertEqual(output['normalized_document']['document']['symbol_fqn'], expected)
         self.assertTrue(all(c['symbol_fqn'] == expected for c in output['chunk_records']))
         self.assertEqual(len(output['symbols']), 2)
         for symbol in output['symbols']:
             self.assertEqual(symbol['name'], 'SetTextFormat')
             self.assertEqual(symbol['member_fqn'], expected)
-            self.assertEqual(symbol['parent_fqn'], 'Aspose.Words.DocumentBuilder')
+            self.assertEqual(symbol['parent_fqn'], 'Aspose.Cells.DocumentBuilder')
             self.assertTrue(symbol['canonical_url'].endswith('/documentbuilder/settextformat/'))
 
     def test_declaration_wins_over_lowercase_title(self):
@@ -130,7 +130,7 @@ title: settextformat
 public void SetTextFormat(string value)
 ```
 '''
-        output = extract('apiref', raw, 'aspose.words/documentbuilder/settextformat')
+        output = extract('apiref', raw, 'aspose.cells/documentbuilder/settextformat')
         self.assertEqual(output['symbols'][0]['name'], 'SetTextFormat')
 
     def test_real_compound_property_heading(self):
@@ -142,15 +142,15 @@ title: DocumentBuilder.Font
 public Font Font { get; }
 ```
 '''
-        output = extract('apiref', raw, 'aspose.words/documentbuilder/font')
-        self.assertEqual(output['symbols'][0]['member_fqn'], 'Aspose.Words.DocumentBuilder.Font')
+        output = extract('apiref', raw, 'aspose.cells/documentbuilder/font')
+        self.assertEqual(output['symbols'][0]['member_fqn'], 'Aspose.Cells.DocumentBuilder.Font')
 
     def test_constructor_parent_casing_and_explicit_metadata(self):
-        for namespace, name in [('aspose.words.comparing', 'CompareOptions'),
-                                ('aspose.words.fields', 'FieldCompare')]:
+        for namespace, name in [('aspose.cells.comparing', 'CompareOptions'),
+                                ('aspose.cells.fields', 'FieldCompare')]:
             for explicit in [False, True]:
                 with self.subTest(name=name, explicit=explicit):
-                    authoritative = 'Aspose.Words.Custom.Explicit.Constructor'
+                    authoritative = 'Aspose.Cells.Custom.Explicit.Constructor'
                     metadata = f'symbol_fqn: {authoritative}\n' if explicit else ''
                     raw = f'''---
 title: {name}
@@ -168,7 +168,7 @@ public COMPAREOPTIONS() {{}}
 ```
 '''
                     output = extract('apiref', raw, f'{namespace}/{name.lower()}/{name.lower()}')
-                    ns = 'Aspose.Words.Comparing' if name == 'CompareOptions' else 'Aspose.Words.Fields'
+                    ns = 'Aspose.Cells.Comparing' if name == 'CompareOptions' else 'Aspose.Cells.Fields'
                     expected = authoritative if explicit else f'{ns}.{name}.{name}'
                     self.assertEqual(output['normalized_document']['document']['symbol_fqn'], expected)
                     self.assertTrue(all(c['symbol_fqn'] == expected for c in output['chunk_records']))

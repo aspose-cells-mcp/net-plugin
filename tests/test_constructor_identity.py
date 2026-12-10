@@ -1,10 +1,10 @@
-"""Constructor source identity and independent dataset audit regressions (#135690)."""
+"""Constructor source identity and independent dataset audit regressions."""
 import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
 
-from adcs_words_net.worker import handle
+from adcs_cells_net.worker import handle
 
 PLUGIN = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location(
@@ -15,27 +15,27 @@ spec.loader.exec_module(audit_module)
 
 class ConstructorIdentityTest(unittest.TestCase):
     def extract(self, root, raw):
-        relative = ('english/net/aspose.words.digitalsignatures/'
+        relative = ('english/net/aspose.cells.digitalsignatures/'
                     'timestampsettings/timestampsettings/_index.md')
         return handle(dict(
-            contract='adcs.extraction.v1', plugin_id='aspose.words.net',
+            contract='adcs.extraction.v1', plugin_id='aspose.cells.net',
             operation='extract', source_kind='apiref', repo_id='fixture',
-            product_id='aspose.words', language='net', product_family='aspose.words',
+            product_id='aspose.cells', language='net', product_family='aspose.cells',
             source_path=relative, relative_repo_path=relative, repo_root=str(root),
             source_prefix='english/net', raw_markdown=raw, source_revision='fixture',
-            canonical_base_url='https://reference.aspose.com/words/net',
+            canonical_base_url='https://reference.aspose.com/cells/net',
             layout_detection={'layout_type': 'doc_locale/programming_language/namespace'}))
 
     def test_parent_source_identity_and_overloads(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            parent = root / 'english/net/aspose.words.digitalsignatures/timestampsettings'
+            parent = root / 'english/net/aspose.cells.digitalsignatures/timestampsettings'
             parent.mkdir(parents=True)
             # Explicit canonical identity differs from the path AND child label:
             # this proves that the declaring page is the authority.
             (parent / '_index.md').write_text('''---
 title: TimestampSettings
-symbol_fqn: Aspose.Words.DigitalSignatures.TimeStampSettings
+symbol_fqn: Aspose.Cells.DigitalSignatures.TimeStampSettings
 ---
 ## TimeStampSettings class
 ```csharp
@@ -54,7 +54,7 @@ public TimestampSettings()
 public TimestampSettings(string url)
 ```
 ''')
-            canonical = 'Aspose.Words.DigitalSignatures.TimeStampSettings'
+            canonical = 'Aspose.Cells.DigitalSignatures.TimeStampSettings'
             self.assertEqual(len(result['symbols']), 2)
             for symbol in result['symbols']:
                 self.assertEqual(symbol['kind'], 'constructor')

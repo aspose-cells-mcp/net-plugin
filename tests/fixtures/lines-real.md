@@ -2,11 +2,11 @@
 title: BuiltInDocumentProperties.Lines
 linktitle: Lines
 articleTitle: Lines
-second_title: Aspose.Words for .NET
+second_title: Aspose.Cells for .NET
 description: Discover the BuiltInDocumentProperties Lines property, your key to estimating document line counts efficiently for better content management.
 type: docs
 weight: 190
-url: /net/aspose.words.properties/builtindocumentproperties/lines/
+url: /net/aspose.cells.properties/builtindocumentproperties/lines/
 ---
 ## BuiltInDocumentProperties.Lines property
 
@@ -18,7 +18,7 @@ public int Lines { get; set; }
 
 ## Remarks
 
-Aspose.Words updates this property when you call [`UpdateWordCount`](../../../aspose.words/document/updatewordcount/).
+Aspose.Cells updates this property when you call [`UpdateWordCount`](../../../aspose.cells/document/updatewordcount/).
 
 ## Examples
 
@@ -33,7 +33,7 @@ builder.Writeln("Lorem ipsum dolor sit amet, consectetur adipiscing elit, " +
 builder.Write("Ut enim ad minim veniam, " +
                 "quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.");
 
-// Aspose.Words does not track document metrics like these in real time.
+// Aspose.Cells does not track document metrics like these in real time.
 Assert.That(doc.BuiltInDocumentProperties.Characters, Is.EqualTo(0));
 Assert.That(doc.BuiltInDocumentProperties.Words, Is.EqualTo(0));
 Assert.That(doc.BuiltInDocumentProperties.Paragraphs, Is.EqualTo(1));
@@ -163,5 +163,5 @@ private class LineCounter
 ### See Also
 
 * class [BuiltInDocumentProperties](../)
-* namespace [Aspose.Words.Properties](../../../aspose.words.properties/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells.Properties](../../../aspose.cells.properties/)
+* assembly [Aspose.Cells](../../../)

@@ -2,11 +2,11 @@
 title: Document.Save
 linktitle: Save
 articleTitle: Save
-second_title: Aspose.Words for .NET
+second_title: Aspose.Cells for .NET
 description: Effortlessly save your documents with our smart save method, automatically selecting the right format based on the file extension for seamless storage.
 type: docs
 weight: 770
-url: /net/aspose.words/document/save/
+url: /net/aspose.cells/document/save/
 ---
 ## Save(*string*) {#save_2}
 
@@ -36,10 +36,10 @@ doc.Save(ArtifactsDir + "Document.ConvertToPdf.pdf");
 
 ### See Also
 
-* class [SaveOutputParameters](../../../aspose.words.saving/saveoutputparameters/)
+* class [SaveOutputParameters](../../../aspose.cells.saving/saveoutputparameters/)
 * class [Document](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)
 
 ---
 
@@ -72,15 +72,15 @@ doc.Save(ArtifactsDir + "Document.ConvertToHtml.html", SaveFormat.Html);
 
 ### See Also
 
-* class [SaveOutputParameters](../../../aspose.words.saving/saveoutputparameters/)
+* class [SaveOutputParameters](../../../aspose.cells.saving/saveoutputparameters/)
 * enum [SaveFormat](../../saveformat/)
 * class [Document](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)
 
 ---
 
-## Save(*string, [SaveOptions](../../../aspose.words.saving/saveoptions/)*) {#save_4}
+## Save(*string, [SaveOptions](../../../aspose.cells.saving/saveoptions/)*) {#save_4}
 
 Saves the document to a file using the specified save options.
 
@@ -137,7 +137,7 @@ ImageSaveOptions options = new ImageSaveOptions(SaveFormat.Jpeg);
 // the zero-based index to start rendering the document from.
 options.PageSet = new PageSet(1);
 
-// When we save the document to the JPEG format, Aspose.Words only renders one page.
+// When we save the document to the JPEG format, Aspose.Cells only renders one page.
 // This image will contain one page starting from page two,
 // which will just be the second page of the original document.
 doc.Save(ArtifactsDir + "ImageSaveOptions.OnePage.jpg", options);
@@ -250,11 +250,11 @@ doc.Save(ArtifactsDir + "PdfSaveOptions.ExpandedOutlineLevels.pdf", options);
 
 ### See Also
 
-* class [SaveOutputParameters](../../../aspose.words.saving/saveoutputparameters/)
-* class [SaveOptions](../../../aspose.words.saving/saveoptions/)
+* class [SaveOutputParameters](../../../aspose.cells.saving/saveoutputparameters/)
+* class [SaveOptions](../../../aspose.cells.saving/saveoptions/)
 * class [Document](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)
 
 ---
 
@@ -341,15 +341,15 @@ using (MemoryStream dstStream = new MemoryStream())
 
 ### See Also
 
-* class [SaveOutputParameters](../../../aspose.words.saving/saveoutputparameters/)
+* class [SaveOutputParameters](../../../aspose.cells.saving/saveoutputparameters/)
 * enum [SaveFormat](../../saveformat/)
 * class [Document](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)
 
 ---
 
-## Save(*Stream, [SaveOptions](../../../aspose.words.saving/saveoptions/)*) {#save_1}
+## Save(*Stream, [SaveOptions](../../../aspose.cells.saving/saveoptions/)*) {#save_1}
 
 Saves the document to a stream using the specified save options.
 
@@ -396,15 +396,15 @@ using (Stream stream = File.Create(ArtifactsDir + "PdfSaveOptions.OnePage.pdf"))
 
 ### See Also
 
-* class [SaveOutputParameters](../../../aspose.words.saving/saveoutputparameters/)
-* class [SaveOptions](../../../aspose.words.saving/saveoptions/)
+* class [SaveOutputParameters](../../../aspose.cells.saving/saveoutputparameters/)
+* class [SaveOptions](../../../aspose.cells.saving/saveoptions/)
 * class [Document](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)
 
 ---
 
-## Save(*HttpResponse, string, [ContentDisposition](../../contentdisposition/), [SaveOptions](../../../aspose.words.saving/saveoptions/)*) {#save_5}
+## Save(*HttpResponse, string, [ContentDisposition](../../contentdisposition/), [SaveOptions](../../../aspose.cells.saving/saveoptions/)*) {#save_5}
 
 Sends the document to the client browser.
 
@@ -457,9 +457,9 @@ Assert.Throws<NullReferenceException>(() => response.End());
 
 ### See Also
 
-* class [SaveOutputParameters](../../../aspose.words.saving/saveoutputparameters/)
+* class [SaveOutputParameters](../../../aspose.cells.saving/saveoutputparameters/)
 * enum [ContentDisposition](../../contentdisposition/)
-* class [SaveOptions](../../../aspose.words.saving/saveoptions/)
+* class [SaveOptions](../../../aspose.cells.saving/saveoptions/)
 * class [Document](../)
-* namespace [Aspose.Words](../../../aspose.words/)
-* assembly [Aspose.Words](../../../)
+* namespace [Aspose.Cells](../../../aspose.cells/)
+* assembly [Aspose.Cells](../../../)

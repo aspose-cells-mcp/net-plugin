@@ -1,4 +1,4 @@
-"""Pinned, offline Gist examples owned by the Words documentation plugin.
+"""Pinned, offline Gist examples owned by the Cells documentation plugin.
 
 Run this module explicitly to populate the cache; extraction never fetches URLs.
 """
@@ -43,7 +43,7 @@ def read_cache(path: Path) -> dict:
         return {"schema": 1, "examples": {}}
     cache = json.loads(path.read_text())
     if cache.get("schema") != 1 or not isinstance(cache.get("examples"), dict):
-        raise ValueError("Invalid Words Gist example cache")
+        raise ValueError("Invalid Cells Gist example cache")
     return cache
 
 
@@ -98,7 +98,7 @@ def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> di
             checked_code(existing)
         else:
             pending.append(reference)
-    with TemporaryDirectory(prefix="words-gists-") as temporary:
+    with TemporaryDirectory(prefix="cells-gists-") as temporary:
         for gist_id in sorted({ref[1] for ref in pending}):
             checkout = Path(temporary) / gist_id
             subprocess.run(

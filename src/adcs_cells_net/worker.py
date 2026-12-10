@@ -5,20 +5,20 @@ import sys
 from dataclasses import asdict
 from pathlib import Path
 
-from adcs_words_net import apiref_extractor, docs_extractor
-from adcs_words_net.chunking import StageDChunkingPolicy
-from adcs_words_net.normalized_document import HugoToNormalizedDocumentConverter
-from adcs_words_net.symbols import extract_symbols
+from adcs_cells_net import apiref_extractor, docs_extractor
+from adcs_cells_net.chunking import StageDChunkingPolicy
+from adcs_cells_net.normalized_document import HugoToNormalizedDocumentConverter
+from adcs_cells_net.symbols import extract_symbols
 
 CONTRACT = "adcs.extraction.v1"
-PLUGIN_ID = "aspose.words.net"
+PLUGIN_ID = "aspose.cells.net"
 VERSION = "0.1.0"
 
 
 def handle(request):
     if request.get("contract") != CONTRACT or request.get("plugin_id") != PLUGIN_ID:
         raise ValueError("Unsupported extraction contract or plugin identity")
-    if request.get("product_id") != "aspose.words" or request.get("language") != "net":
+    if request.get("product_id") != "aspose.cells" or request.get("language") != "net":
         raise ValueError("Product/platform scope mismatch")
     if request.get("source_kind") not in ("docs", "apiref"):
         raise ValueError("Unsupported source kind")
@@ -53,7 +53,7 @@ def handle(request):
         repo_root=request.get("repo_root"),
         relative_repo_path=request["relative_repo_path"],
         source_prefix=request.get(
-            "source_prefix", "net" if request["source_kind"] == "docs" else "english/net"
+            "source_prefix", "english/net"
         ),
     )
     document, chunks = StageDChunkingPolicy().chunk_document(
