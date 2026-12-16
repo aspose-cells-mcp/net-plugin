@@ -1,7 +1,7 @@
 # Context engine integration
 
-[aspose-core-mcp/context-engine](https://github.com/aspose-core-mcp/context-engine)  
-**TODO: CELLS_NET_MCP_PUBLIC_REPOSITORY_URL**
+[aspose-core-mcp/context-engine](https://github.com/aspose-core-mcp/context-engine)
+[aspose-cells-mcp/net-server](https://github.com/aspose-cells-mcp/net-server)
 
 Install and configure the context engine using its [public deployment guide](https://github.com/aspose-core-mcp/context-engine/blob/main/DEPLOYMENT.md). The extractor itself has no runtime engine dependency, but ingestion orchestration and serving require a compatible engine implementing `adcs.extraction.v1` and the retrieval profile schema.
 
