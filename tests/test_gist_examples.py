@@ -134,6 +134,21 @@ class GistExamplesTest(unittest.TestCase):
         self.assertEqual(entry["revision"], "b" * 40)
         self.assertEqual(gist_examples.checked_code(entry), CODE)
 
+    def test_cells_gist_spelling_and_encoding(self):
+        gist = "59a1901d62ea9ceb08456a818431a898"
+        name = "ChartJapaneseSettings.cs"
+        shortcode = '{{< gist "aspose-cells-gists" "' + gist + '" "' + name + '" >}}'
+        (self.root / "page.md").write_text(shortcode)
+        for actual in ("ChartJapaneseSetttings.cs", name):
+            code = '// Sales – 5 × 5'
+            with patch.object(gist_examples.subprocess, "run"), patch.object(
+                gist_examples.subprocess, "check_output",
+                side_effect=["b" * 40, actual + "\n", code.encode("gb18030")],
+            ) as fetch:
+                gist_examples.prepare(self.root, self.cache, refresh=True)
+            self.assertEqual(fetch.call_args.args[0][-1], "b" * 40 + ":" + actual)
+            self.assertIn(code, gist_examples.expand(shortcode, cache_path=self.cache))
+
     def test_failed_download_preserves_previous_cache(self):
         original = self.cache.read_bytes()
         (self.root / "page.md").write_text(SHORTCODE)

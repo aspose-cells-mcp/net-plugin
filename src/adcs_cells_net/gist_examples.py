@@ -81,6 +81,29 @@ def expand(text: str, *, cache_path: Path = DEFAULT_CACHE) -> str:
     return text
 
 
+# Upstream Gists retain older spellings. Only use a verified alias when
+# the documented filename is absent from this particular Gist revision.
+_FILENAME_ALIASES = {
+    "59a1901d62ea9ceb08456a818431a898": {
+        "ChartJapaneseSettings.cs": "ChartJapaneseSetttings.cs",
+    },
+    "7c644a93d33d24299a618c1dda1a2385": {
+        "Examples.GridWeb-CSharp-GridWebBasics-ApplySessionModes.aspx-ApplySessionMode.cs":
+            "Examples.GridWeb-CSharp-GridWebBasics-ApplySessionModes.aspx-ApplySesionMode.cs",
+        "Examples.GridWeb-CSharp-GridWebBasics-ApplySessionModes.aspx-ApplySessionlessMode.cs":
+            "Examples.GridWeb-CSharp-GridWebBasics-ApplySessionModes.aspx-ApplySesionlessMode.cs",
+    },
+    "88c9872508ec3150c552eb5155edf06e": {
+        "Examples-CSharp-Articles-ReflectionEffectOfShape-ReflectionEffectOfShape.cs":
+            "Examples-CSharp-Articles-ReflectionEffectOfShape-ReflactionEffectOfShape.cs",
+        "Examples-CSharp-Files-Utility-ConvertingToHTMLFiles-1.cs":
+            "Examples-CSharp-Files-Utility-ConvertingToHTMLFiles -1.cs",
+        "Examples-CSharp-Files-Utility-SettingImagePreferencesforHTML-1.cs":
+            "Examples-CSharp-Files-Utility-SettingImagePrefrencesforHTML-1.cs",
+    },
+}
+
+
 def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> dict:
     if not source_root.is_dir():
         raise ValueError(f"Documentation source directory does not exist: {source_root}")
@@ -108,13 +131,32 @@ def prepare(source_root: Path, cache_path: Path, *, refresh: bool = False) -> di
             revision = subprocess.check_output(
                 ["git", "-C", str(checkout), "rev-parse", "HEAD"], text=True, timeout=30,
             ).strip()
+            aliases = _FILENAME_ALIASES.get(gist_id, {})
+            if aliases:
+                files = set(subprocess.check_output(
+                    ["git", "-C", str(checkout), "ls-tree", "--name-only", revision],
+                    text=True, timeout=30,
+                ).splitlines())
             for reference in (ref for ref in pending if ref[1] == gist_id):
-                code = subprocess.check_output(
-                    ["git", "-C", str(checkout), "show", revision + ":" + reference[2]],
+                filename = reference[2]
+                if filename in aliases and filename not in files:
+                    filename = aliases[filename]
+                raw = subprocess.check_output(
+                    ["git", "-C", str(checkout), "show", revision + ":" + filename],
                     timeout=30,
-                ).decode("utf-8-sig")
+                )
+                encoding = "utf-8-sig"
+                try:
+                    code = raw.decode(encoding)
+                except UnicodeDecodeError:
+                    # This Gist also contains Chinese Windows encoded examples.
+                    if gist_id != "59a1901d62ea9ceb08456a818431a898":
+                        raise
+                    encoding = "gb18030"
+                    code = raw.decode(encoding)
                 entry = {
-                    "revision": revision, "code": code,
+                    "revision": revision, "code": code, "source_filename": filename,
+                    "source_encoding": encoding,
                     "sha256": hashlib.sha256(code.encode()).hexdigest(),
                     "source_url": f"https://gist.github.com/{reference[0]}/{gist_id}/{revision}",
                 }
