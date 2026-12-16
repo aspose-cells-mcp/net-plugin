@@ -6,13 +6,14 @@ This Python package discovers Markdown sources, extracts documentation and C# ex
 
 ## Project family
 
-Publication organization: [aspose-cells-mcp](https://github.com/aspose-cells-mcp).
+These repositories work together to provide documentation-backed MCP services for Aspose.Cells for .NET. The **aspose-core-mcp** organization maintains the shared engine, and **aspose-cells-mcp** maintains the Cells/.NET components.
 
-| Project | Role | Repository |
-| --- | --- | --- |
-| net-plugin | Extraction and retrieval configuration (this repository) | [aspose-cells-mcp/net-plugin](https://github.com/aspose-cells-mcp/net-plugin) |
-| aspose-context-engine-core | Ingestion, indexing, storage, and retrieval integration | [aspose-core-mcp/context-engine](https://github.com/aspose-core-mcp/context-engine) |
-| Aspose.Cells for .NET MCP server | Exposes retrieval and API tools to clients | [aspose-cells-mcp/net-server](https://github.com/aspose-cells-mcp/net-server) |
+| Repository | Responsibility |
+| --- | --- |
+| [context-engine](https://github.com/aspose-core-mcp/context-engine) | Shared documentation ingestion, indexing, retrieval, and MCP infrastructure |
+| [net-plugin](https://github.com/aspose-cells-mcp/net-plugin) **(this repository)** | Aspose.Cells for .NET documentation and API extraction and retrieval configuration |
+| [net-server](https://github.com/aspose-cells-mcp/net-server) | Deployment helpers that combine pinned engine and plugin versions |
+| net-client-copilot-agent *(planned)* | GitHub Copilot agent for Aspose.Cells for .NET |
 
 The plugin is a one-request extraction worker, not an HTTP service or an MCP client. Engine integration and serving are configured separately.
 
